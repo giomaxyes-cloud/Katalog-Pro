@@ -1,0 +1,1177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#050507" />
+  <title>Katalog Pro</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Background Orbs for Liquid Glass Refraction -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- AUTH SCREEN (Liquid Glass Entry) -->
+  <section id="auth-screen" class="screen auth-screen active">
+    <div class="auth-card glass-heavy">
+      <div class="brand-header">
+        <div class="brand-logo glass-light">KP</div>
+        <h1>Katalog Pro</h1>
+        <p>Minimalist media feed in liquid glass.</p>
+      </div>
+
+      <div class="auth-tabs glass-light">
+        <button class="auth-tab active" data-auth-mode="login">Sign In</button>
+        <button class="auth-tab" data-auth-mode="register">Create Account</button>
+      </div>
+
+      <form id="auth-form" autocomplete="off">
+        <div class="input-group" id="name-field" style="display: none;">
+          <input type="text" id="auth-name" placeholder="Full Name" />
+        </div>
+        <div class="input-group">
+          <input type="text" id="auth-username" placeholder="Username or Email" required />
+        </div>
+        <div class="input-group">
+          <input type="password" id="auth-password" placeholder="Password" required />
+        </div>
+        <button type="submit" class="btn-primary" id="auth-submit-btn">Continue</button>
+      </form>
+
+      <div class="auth-divider"><span>OR</span></div>
+
+      <button type="button" class="btn-glass" id="guest-btn">
+        Explore as Guest
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN APP SHELL -->
+  <main id="app-shell" class="app-shell hidden">
+    
+    <!-- Top Floating Header -->
+    <header class="top-bar">
+      <div class="top-pill glass-light">
+        <button class="feed-tab active" data-feed="foryou">For You</button>
+        <button class="feed-tab" data-feed="following">Following</button>
+      </div>
+      <button class="icon-pill glass-light" id="top-search-btn" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+    </header>
+
+    <!-- VIEW: HOME FEED -->
+    <section id="view-home" class="view active">
+      <div id="feed-container" class="feed-container">
+        <!-- Feed cards injected by app.js -->
+      </div>
+    </section>
+
+    <!-- VIEW: SEARCH / EXPLORE -->
+    <section id="view-search" class="view">
+      <div class="page-pad">
+        <div class="search-bar glass-light">
+          <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="search-input" placeholder="Search creators, tags, tracks..." />
+        </div>
+        <h3 class="section-title">Trending Aesthetics</h3>
+        <div class="explore-grid" id="explore-grid">
+          <!-- Explore items injected by app.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: INBOX -->
+    <section id="view-inbox" class="view">
+      <div class="page-pad">
+        <h2 class="page-title">Activity</h2>
+        <div class="inbox-list" id="inbox-list">
+          <div class="inbox-item glass-light">
+            <div class="avatar-sm">VX</div>
+            <div class="inbox-text">
+              <strong>@vixel_studio</strong> liked your glass shot.
+              <span>2m ago</span>
+            </div>
+          </div>
+          <div class="inbox-item glass-light">
+            <div class="avatar-sm">AR</div>
+            <div class="inbox-text">
+              <strong>@auralis</strong> started following you.
+              <span>14m ago</span>
+            </div>
+          </div>
+          <div class="inbox-item glass-light">
+            <div class="avatar-sm">KP</div>
+            <div class="inbox-text">
+              <strong>Katalog Pro</strong> Welcome to the refined feed.
+              <span>1h ago</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW: PROFILE -->
+    <section id="view-profile" class="view">
+      <div class="page-pad">
+        <div class="profile-card glass-heavy">
+          <div class="profile-banner"></div>
+          <div class="profile-header">
+            <div class="profile-avatar glass-light" id="profile-avatar-text">G</div>
+            <button class="btn-glass-sm" id="logout-btn">Sign Out</button>
+          </div>
+          <h2 id="profile-display-name">Creator</h2>
+          <p class="handle" id="profile-handle">@creator</p>
+          <p class="bio">Building clean visual stories on Katalog Pro.</p>
+          <div class="stats-row">
+            <div><strong id="stat-posts">0</strong><span>Posts</span></div>
+            <div><strong>1.4K</strong><span>Followers</span></div>
+            <div><strong>280</strong><span>Following</span></div>
+          </div>
+        </div>
+        <h3 class="section-title">Your Collection</h3>
+        <div class="profile-grid" id="profile-grid">
+          <!-- User posts injected here -->
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Floating Glass Navigation -->
+    <nav class="bottom-nav glass-heavy">
+      <button class="nav-btn active" data-target="view-home" aria-label="Home">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </button>
+      <button class="nav-btn" data-target="view-search" aria-label="Search">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+      </button>
+      <button class="nav-btn create-btn" id="open-create-btn" aria-label="Create">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+      </button>
+      <button class="nav-btn" data-target="view-inbox" aria-label="Inbox">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      </button>
+      <button class="nav-btn" data-target="view-profile" aria-label="Profile">
+        <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </button>
+    </nav>
+  </main>
+
+  <!-- CREATE POST MODAL (Liquid Glass Sheet) -->
+  <div id="create-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet glass-heavy">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3>New Post</h3>
+        <button class="close-btn" id="close-create-btn">&times;</button>
+      </div>
+      <form id="create-form">
+        <label class="file-drop glass-light">
+          <input type="file" id="media-input" accept="image/*,video/*" required />
+          <span id="file-label">Select photo or video</span>
+        </label>
+        <div class="input-group">
+          <input type="text" id="post-caption" placeholder="Write a minimal caption..." required />
+        </div>
+        <div class="input-group">
+          <input type="text" id="post-music" placeholder="Audio track name (optional)" />
+        </div>
+        <button type="submit" class="btn-primary">Publish to Feed</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- COMMENTS MODAL -->
+  <div id="comments-modal" class="modal-backdrop hidden">
+    <div class="modal-sheet glass-heavy">
+      <div class="sheet-handle"></div>
+      <div class="sheet-header">
+        <h3>Comments</h3>
+        <button class="close-btn" id="close-comments-btn">&times;</button>
+      </div>
+      <div id="comments-list" class="comments-list"></div>
+      <form id="comment-form" class="comment-input-row">
+        <input type="text" id="comment-input" placeholder="Add a comment..." required />
+        <button type="submit" class="btn-glass-sm">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>:root {
+  --bg-base: #050507;
+  --text-main: #f5f5f7;
+  --text-muted: rgba(245, 245, 247, 0.6);
+  --glass-bg: rgba(20, 20, 24, 0.45);
+  --glass-light-bg: rgba(255, 255, 255, 0.08);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  --radius-xl: 28px;
+  --radius-lg: 20px;
+  --radius-pill: 999px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+}
+
+/* Liquid Glass Utilities */
+.glass-heavy {
+  background: rgba(18, 18, 22, 0.56);
+  backdrop-filter: blur(26px) saturate(170%);
+  -webkit-backdrop-filter: blur(26px) saturate(170%);
+  border: 1px solid var(--glass-border);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), var(--glass-highlight);
+}
+
+.glass-light {
+  background: var(--glass-light-bg);
+  backdrop-filter: blur(18px) saturate(150%);
+  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: var(--glass-highlight);
+}
+
+/* Ambient Moving Orbs behind Glass */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.45;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 320px;
+  height: 320px;
+  background: #4b5563;
+  top: -80px;
+  left: -80px;
+}
+
+.orb-2 {
+  width: 280px;
+  height: 280px;
+  background: #1f2937;
+  bottom: 10%;
+  right: -60px;
+  animation-delay: -6s;
+}
+
+.orb-3 {
+  width: 220px;
+  height: 220px;
+  background: #ffffff;
+  opacity: 0.12;
+  top: 40%;
+  left: 30%;
+  animation-delay: -11s;
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(40px, 30px) scale(1.12); }
+}
+
+.hidden { display: none !important; }
+
+/* AUTH SCREEN */
+.auth-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.auth-card {
+  width: 100%;
+  max-width: 390px;
+  border-radius: var(--radius-xl);
+  padding: 28px 24px;
+}
+
+.brand-header {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.brand-logo {
+  width: 58px;
+  height: 58px;
+  border-radius: 18px;
+  margin: 0 auto 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: 1px;
+}
+
+.brand-header h1 {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.brand-header p {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 6px;
+}
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 18px;
+}
+
+.auth-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 9px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.auth-tab.active {
+  background: #ffffff;
+  color: #050507;
+}
+
+.input-group {
+  margin-bottom: 12px;
+}
+
+.input-group input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--text-main);
+  padding: 13px 16px;
+  border-radius: 14px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.input-group input:focus {
+  border-color: rgba(255, 255, 255, 0.45);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.btn-primary {
+  width: 100%;
+  border: none;
+  background: #ffffff;
+  color: #050507;
+  padding: 13px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s ease, opacity 0.2s ease;
+}
+
+.btn-primary:active { transform: scale(0.98); }
+
+.auth-divider {
+  text-align: center;
+  margin: 16px 0;
+  font-size: 11px;
+  color: var(--text-muted);
+  letter-spacing: 1px;
+}
+
+.btn-glass {
+  width: 100%;
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-main);
+  padding: 12px;
+  border-radius: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-glass-sm {
+  border: 1px solid var(--glass-border);
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--text-main);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* APP SHELL */
+.app-shell {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  width: 100%;
+}
+
+/* TOP BAR */
+.top-bar {
+  position: fixed;
+  top: max(14px, env(safe-area-inset-top));
+  left: 16px;
+  right: 16px;
+  z-index: 20;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  pointer-events: none;
+}
+
+.top-pill, .icon-pill {
+  pointer-events: auto;
+}
+
+.top-pill {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+}
+
+.feed-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.feed-tab.active {
+  background: rgba(255, 255, 255, 0.9);
+  color: #050507;
+}
+
+.icon-pill {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+/* VIEWS */
+.view {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow-y: auto;
+}
+
+.view.active { display: block; }
+
+.page-pad {
+  padding: calc(74px + env(safe-area-inset-top)) 16px 110px;
+}
+
+.page-title {
+  font-size: 24px;
+  margin-bottom: 16px;
+}
+
+.section-title {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin: 18px 0 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+}
+
+/* VERTICAL FEED (TikTok Snap Style) */
+.feed-container {
+  height: 100%;
+  width: 100%;
+  overflow-y: scroll;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+}
+
+.feed-container::-webkit-scrollbar { display: none; }
+
+.feed-item {
+  position: relative;
+  height: 100dvh;
+  width: 100%;
+  scroll-snap-align: start;
+  overflow: hidden;
+  background: #0c0c10;
+}
+
+.feed-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.feed-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(5,5,7,0.88) 0%, transparent 40%, rgba(5,5,7,0.35) 100%);
+  pointer-events: none;
+}
+
+.feed-info {
+  position: absolute;
+  left: 16px;
+  right: 84px;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  z-index: 5;
+}
+
+.feed-author {
+  font-size: 16px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.feed-caption {
+  font-size: 14px;
+  line-height: 1.4;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 10px;
+}
+
+.music-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
+  font-size: 12px;
+  color: var(--text-main);
+}
+
+.feed-actions {
+  position: absolute;
+  right: 14px;
+  bottom: calc(96px + env(safe-area-inset-bottom));
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+}
+
+.action-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.18);
+  color: var(--text-main);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.action-btn:active { transform: scale(0.9); }
+
+.action-btn.liked {
+  background: rgba(255, 255, 255, 0.92);
+  color: #050507;
+}
+
+.action-count {
+  font-size: 11px;
+  margin-top: 4px;
+  color: rgba(255,255,255,0.85);
+}
+
+/* SEARCH & EXPLORE */
+.search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  border-radius: var(--radius-pill);
+}
+
+.search-bar input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  outline: none;
+  font-size: 14px;
+}
+
+.explore-grid, .profile-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.grid-tile {
+  aspect-ratio: 3 / 4;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,0.12);
+  position: relative;
+}
+
+.grid-tile img, .grid-tile video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* INBOX */
+.inbox-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.inbox-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px;
+  border-radius: var(--radius-lg);
+}
+
+.avatar-sm {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.14);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.inbox-text {
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+.inbox-text span {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* PROFILE */
+.profile-card {
+  border-radius: var(--radius-xl);
+  padding: 18px;
+  overflow: hidden;
+}
+
+.profile-banner {
+  height: 82px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.18), rgba(255,255,255,0.03));
+  margin-bottom: -28px;
+}
+
+.profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 0 6px;
+  margin-bottom: 10px;
+}
+
+.profile-avatar {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.handle {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin: 2px 0 8px;
+}
+
+.bio {
+  font-size: 13px;
+  line-height: 1.4;
+  margin-bottom: 14px;
+}
+
+.stats-row {
+  display: flex;
+  gap: 24px;
+}
+
+.stats-row strong {
+  display: block;
+  font-size: 16px;
+}
+
+.stats-row span {
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+/* BOTTOM FLOATING NAV */
+.bottom-nav {
+  position: fixed;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  left: 16px;
+  right: 16px;
+  height: 64px;
+  border-radius: var(--radius-pill);
+  z-index: 25;
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  padding: 0 8px;
+}
+
+.nav-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.nav-btn.active {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.create-btn {
+  background: #ffffff;
+  color: #050507;
+  width: 46px;
+  height: 46px;
+}
+
+/* MODALS */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: flex-end;
+}
+
+.modal-sheet {
+  width: 100%;
+  border-radius: 28px 28px 0 0;
+  padding: 12px 20px calc(24px + env(safe-area-inset-bottom));
+  max-height: 78dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.sheet-handle {
+  width: 42px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255,255,255,0.28);
+  margin: 0 auto 14px;
+}
+
+.sheet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+}
+
+.close-btn {
+  border: none;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 26px;
+  cursor: pointer;
+}
+
+.file-drop {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 86px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.file-drop input { display: none; }
+
+.comments-list {
+  overflow-y: auto;
+  max-height: 260px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.comment-item {
+  font-size: 13px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+}
+
+.comment-input-row {
+  display: flex;
+  gap: 8px;
+}
+
+.comment-input-row input {
+  flex: 1;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+  padding: 10px 14px;
+  border-radius: var(--radius-pill);
+  outline: none;
+}
+document.addEventListener("DOMContentLoaded", () => {
+  // Initial Sample Feed (Pure CSS gradients/SVG data-free safe images fallback)
+  let posts = [
+    {
+      id: 1,
+      author: "@giomaxys",
+      caption: "Liquid glass night vibes. Shot in 4K 60fps.",
+      music: "Original Audio • Midnight Drift",
+      likes: 1240,
+      liked: false,
+      comments: ["Clean aesthetic.", "The glass blur looks unreal."],
+      type: "gradient",
+      bg: "linear-gradient(160deg, #18181b 0%, #27272a 45%, #09090b 100%)"
+    },
+    {
+      id: 2,
+      author: "@vixel_studio",
+      caption: "Monochrome minimalism hits different at midnight.",
+      music: "Auralis • Glass Echo",
+      likes: 892,
+      liked: false,
+      comments: ["Pure perfection."],
+      type: "gradient",
+      bg: "linear-gradient(145deg, #111827 0%, #374151 50%, #030712 100%)"
+    },
+    {
+      id: 3,
+      author: "@katalog_official",
+      caption: "Swipe smoothly. Zero clutter. Built for creators.",
+      music: "Katalog Pro • Ambient Pulse",
+      likes: 2150,
+      liked: false,
+      comments: ["Best layout so far."],
+      type: "gradient",
+      bg: "linear-gradient(170deg, #27272a 0%, #09090b 65%, #18181b 100%)"
+    }
+  ];
+
+  let currentUser = null;
+  let activeCommentPostId = null;
+
+  // DOM Elements
+  const authScreen = document.getElementById("auth-screen");
+  const appShell = document.getElementById("app-shell");
+  const authTabs = document.querySelectorAll(".auth-tab");
+  const nameField = document.getElementById("name-field");
+  const authForm = document.getElementById("auth-form");
+  const guestBtn = document.getElementById("guest-btn");
+  const logoutBtn = document.getElementById("logout-btn");
+
+  const feedContainer = document.getElementById("feed-container");
+  const exploreGrid = document.getElementById("explore-grid");
+  const profileGrid = document.getElementById("profile-grid");
+
+  const createModal = document.getElementById("create-modal");
+  const openCreateBtn = document.getElementById("open-create-btn");
+  const closeCreateBtn = document.getElementById("close-create-btn");
+  const createForm = document.getElementById("create-form");
+  const mediaInput = document.getElementById("media-input");
+  const fileLabel = document.getElementById("file-label");
+
+  const commentsModal = document.getElementById("comments-modal");
+  const closeCommentsBtn = document.getElementById("close-comments-btn");
+  const commentsList = document.getElementById("comments-list");
+  const commentForm = document.getElementById("comment-form");
+  const commentInput = document.getElementById("comment-input");
+
+  // Auth Tab Switch
+  authTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      authTabs.forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+      const isRegister = tab.dataset.authMode === "register";
+      nameField.style.display = isRegister ? "block" : "none";
+      document.getElementById("auth-submit-btn").textContent = isRegister ? "Create Account" : "Continue";
+    });
+  });
+
+  function enterApp(displayName, handle) {
+    currentUser = { displayName, handle };
+    document.getElementById("profile-display-name").textContent = displayName;
+    document.getElementById("profile-handle").textContent = handle;
+    document.getElementById("profile-avatar-text").textContent = displayName.charAt(0).toUpperCase();
+
+    authScreen.style.opacity = "0";
+    setTimeout(() => {
+      authScreen.classList.add("hidden");
+      appShell.classList.remove("hidden");
+      renderFeed();
+      renderGrids();
+    }, 280);
+  }
+
+  authForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const rawUser = document.getElementById("auth-username").value.trim() || "creator";
+    const fullName = document.getElementById("auth-name").value.trim() || rawUser;
+    const cleanHandle = "@" + rawUser.toLowerCase().replace(/[^a-z0-9_]/g, "");
+    enterApp(fullName, cleanHandle);
+  });
+
+  guestBtn.addEventListener("click", () => enterApp("Guest Creator", "@guest"));
+
+  logoutBtn.addEventListener("click", () => {
+    appShell.classList.add("hidden");
+    authScreen.classList.remove("hidden");
+    authScreen.style.opacity = "1";
+  });
+
+  // Render Vertical Feed
+  function renderFeed() {
+    feedContainer.innerHTML = "";
+    posts.forEach((post) => {
+      const item = document.createElement("article");
+      item.className = "feed-item";
+
+      let mediaHTML = "";
+      if (post.type === "video") {
+        mediaHTML = `<video class="feed-media" src="${post.src}" loop playsinline autoplay muted></video>`;
+      } else if (post.type === "image") {
+        mediaHTML = `<img class="feed-media" src="${post.src}" alt="Post media" />`;
+      } else {
+        mediaHTML = `<div class="feed-media" style="background: ${post.bg};"></div>`;
+      }
+
+      item.innerHTML = `
+        ${mediaHTML}
+        <div class="feed-overlay"></div>
+        <div class="feed-info">
+          <div class="feed-author">${post.author}</div>
+          <p class="feed-caption">${post.caption}</p>
+          <div class="music-pill glass-light">♪ ${post.music}</div>
+        </div>
+        <div class="feed-actions">
+          <button class="action-btn glass-light ${post.liked ? "liked" : ""}" data-like-id="${post.id}">
+            <svg viewBox="0 0 24 24" width="22" height="22" stroke="currentColor" stroke-width="2" fill="${post.liked ? "currentColor" : "none"}"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          </button>
+          <span class="action-count" id="like-count-${post.id}">${post.likes}</span>
+
+          <button class="action-btn glass-light" data-comment-id="${post.id}">
+            <svg viewBox="0 0 24 24" width="21" height="21" stroke="currentColor" stroke-width="2" fill="none"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          </button>
+          <span class="action-count">${post.comments.length}</span>
+        </div>
+      `;
+      feedContainer.appendChild(item);
+    });
+
+    // Like listeners
+    document.querySelectorAll("[data-like-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const id = Number(btn.dataset.likeId);
+        const post = posts.find((p) => p.id === id);
+        if (!post) return;
+        post.liked = !post.liked;
+        post.likes += post.liked ? 1 : -1;
+        btn.classList.toggle("liked", post.liked);
+        btn.querySelector("svg").setAttribute("fill", post.liked ? "currentColor" : "none");
+        document.getElementById(`like-count-${id}`).textContent = post.likes;
+      });
+    });
+
+    // Comment listeners
+    document.querySelectorAll("[data-comment-id]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        activeCommentPostId = Number(btn.dataset.commentId);
+        openComments();
+      });
+    });
+  }
+
+  function renderGrids() {
+    exploreGrid.innerHTML = "";
+    profileGrid.innerHTML = "";
+    let userCount = 0;
+
+    posts.forEach((post) => {
+      const tile = document.createElement("div");
+      tile.className = "grid-tile";
+      if (post.type === "video") {
+        tile.innerHTML = `<video src="${post.src}" muted playsinline></video>`;
+      } else if (post.type === "image") {
+        tile.innerHTML = `<img src="${post.src}" alt="" />`;
+      } else {
+        tile.style.background = post.bg;
+      }
+      exploreGrid.appendChild(tile.cloneNode(true));
+
+      if (currentUser && post.author === currentUser.handle) {
+        profileGrid.appendChild(tile);
+        userCount++;
+      }
+    });
+
+    document.getElementById("stat-posts").textContent = userCount;
+  }
+
+  // Bottom Navigation
+  document.querySelectorAll(".nav-btn[data-target]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".nav-btn[data-target]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      const targetId = btn.dataset.target;
+      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
+      document.getElementById(targetId).classList.add("active");
+    });
+  });
+
+  document.getElementById("top-search-btn").addEventListener("click", () => {
+    document.querySelector('.nav-btn[data-target="view-search"]').click();
+  });
+
+  document.querySelectorAll(".feed-tab").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      document.querySelectorAll(".feed-tab").forEach((t) => t.classList.remove("active"));
+      tab.classList.add("active");
+    });
+  });
+
+  // Create Post Modal
+  openCreateBtn.addEventListener("click", () => createModal.classList.remove("hidden"));
+  closeCreateBtn.addEventListener("click", () => createModal.classList.add("hidden"));
+
+  mediaInput.addEventListener("change", () => {
+    const file = mediaInput.files[0];
+    fileLabel.textContent = file ? file.name : "Select photo or video";
+  });
+
+  createForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const file = mediaInput.files[0];
+    if (!file) return;
+
+    const url = URL.createObjectURL(file);
+    const isVideo = file.type.startsWith("video/");
+
+    posts.unshift({
+      id: Date.now(),
+      author: currentUser ? currentUser.handle : "@creator",
+      caption: document.getElementById("post-caption").value.trim(),
+      music: document.getElementById("post-music").value.trim() || "Original Audio",
+      likes: 0,
+      liked: false,
+      comments: [],
+      type: isVideo ? "video" : "image",
+      src: url
+    });
+
+    createForm.reset();
+    fileLabel.textContent = "Select photo or video";
+    createModal.classList.add("hidden");
+    renderFeed();
+    renderGrids();
+    document.querySelector('.nav-btn[data-target="view-home"]').click();
+  });
+
+  // Comments Modal
+  function openComments() {
+    const post = posts.find((p) => p.id === activeCommentPostId);
+    if (!post) return;
+    commentsList.innerHTML = post.comments.length
+      ? post.comments.map((c) => `<div class="comment-item">${c}</div>`).join("")
+      : `<div class="comment-item" style="opacity:0.6">No comments yet.</div>`;
+    commentsModal.classList.remove("hidden");
+  }
+
+  closeCommentsBtn.addEventListener("click", () => commentsModal.classList.add("hidden"));
+
+  commentForm.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const text = commentInput.value.trim();
+    const post = posts.find((p) => p.id === activeCommentPostId);
+    if (!text || !post) return;
+    post.comments.push(text);
+    commentInput.value = "";
+    openComments();
+    renderFeed();
+  });
+});
